@@ -175,7 +175,7 @@ func invitationModel(i domain.Invitation) InvitationModel {
 }
 
 func (r *Repository) CreateInvitation(ctx context.Context, i domain.Invitation) error {
-	return mapError(r.db.WithContext(context.Background()).Create(&[]InvitationModel{invitationModel(i)}).Error)
+	return mapError(r.db.WithContext(ctx).Create(&[]InvitationModel{invitationModel(i)}).Error)
 }
 func (r *Repository) InvitationByID(ctx context.Context, id string) (domain.Invitation, error) {
 	var m InvitationModel

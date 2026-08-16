@@ -48,11 +48,10 @@ func (s *ClubService) Invite(ctx context.Context, actorID, clubID, email string,
 	}
 	now := s.clock.Now()
 	invite := domain.Invitation{ID: s.ids.New(), ClubID: clubID, Email: strings.ToLower(strings.TrimSpace(email)), Role: role, InvitedBy: actorID, Status: domain.InvitationPending, ExpiresAt: now.Add(72 * time.Hour), CreatedAt: now}
-	background := context.Background()
-	if err := s.repo.CreateInvitation(background, invite); err != nil {
+	if err := s.repo.CreateInvitation(ctx, invite); err != nil {
 		return domain.Invitation{}, err
 	}
-	if err := s.repo.AppendAudit(background, domain.AuditEvent{ID: s.ids.New(), ActorID: actorID, ClubID: clubID, Action: "member.invite", TargetType: "invitation", TargetID: invite.ID, RequestID: meta.RequestID, CreatedAt: now}); err != nil {
+	if err := s.repo.AppendAudit(ctx, domain.AuditEvent{ID: s.ids.New(), ActorID: actorID, ClubID: clubID, Action: "member.invite", TargetType: "invitation", TargetID: invite.ID, RequestID: meta.RequestID, CreatedAt: now}); err != nil {
 		return domain.Invitation{}, err
 	}
 	return invite, nil
