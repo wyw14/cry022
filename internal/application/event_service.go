@@ -36,7 +36,7 @@ func (s *EventService) Create(ctx context.Context, actorID, idempotencyKey strin
 	if strings.TrimSpace(in.Title) == "" || idempotencyKey == "" {
 		return domain.Event{}, domain.ErrInvalidTransition
 	}
-	scope := domain.IdempotencyScope(in.ClubID, actorID, "event.create", idempotencyKey)
+	scope := domain.IdempotencyScope(in.ClubID, actorID, "event.create", meta.RequestID)
 	eventID, err := s.repo.DoIdempotent(ctx, scope, func() (string, error) {
 		now := s.clock.Now()
 		event := domain.Event{ID: s.ids.New(), ClubID: in.ClubID, Title: strings.TrimSpace(in.Title), Body: in.Body, Type: in.Type, Visibility: in.Visibility, Status: domain.EventDraft, Priority: in.Priority, Tags: append([]string(nil), in.Tags...), CreatorID: actorID, AssigneeID: in.AssigneeID, CreatedAt: now, UpdatedAt: now}
