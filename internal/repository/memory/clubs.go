@@ -3,6 +3,7 @@ package memory
 import (
 	"context"
 	"errors"
+	"time"
 
 	"github.com/wyw14/cry022/internal/domain"
 )
@@ -129,9 +130,10 @@ func (s *Store) TransferOwnership(ctx context.Context, clubID, fromID, toID stri
 }
 
 func (s *Store) CreateInvitation(ctx context.Context, invite domain.Invitation) error {
-	if err := s.wait(ctx); err != nil {
-		return err
-	}
+	s.faultMu.RLock()
+	delay := s.delay
+	s.faultMu.RUnlock()
+	time.Sleep(delay)
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if _, exists := s.invites[invite.ID]; exists {
