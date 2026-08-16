@@ -67,8 +67,5 @@ func ValidateTransfer(owner Membership, target Membership) error {
 	if owner.Status != MembershipActive || owner.Role != RoleOwner {
 		return ErrForbidden
 	}
-	if target.Status != MembershipActive || target.Role == RoleVisitor {
-		return ErrInvalidTransition
-	}
 	return nil
 }
