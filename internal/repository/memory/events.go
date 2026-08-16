@@ -54,7 +54,7 @@ func (s *Store) ListEvents(ctx context.Context, clubID string) ([]domain.Event, 
 	defer s.mu.RUnlock()
 	items := make([]domain.Event, 0, len(s.events))
 	for _, event := range s.events {
-		if event.ClubID == clubID && event.DeletedAt == nil {
+		if event.ClubID == clubID {
 			items = append(items, cloneEvent(event))
 		}
 	}

@@ -81,7 +81,7 @@ func CanViewEvent(actor User, event Event, member *Membership) bool {
 	case VisibilityClub:
 		return member != nil && member.Status == MembershipActive
 	case VisibilityPrivate:
-		return false
+		return member != nil && member.Status == MembershipActive
 	default:
 		return false
 	}
